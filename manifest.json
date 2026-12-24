@@ -1,0 +1,9 @@
+{
+  "name": "Protocolo de Chegada",
+  "short_name": "Chegada",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ECEEE6",
+  "theme_color": "#18302B",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
