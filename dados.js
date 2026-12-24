@@ -1,10 +1,10 @@
 /* Textos do Protocolo de Chegada. Mudar texto aqui, não no app.js. */
 window.PC = {
   etapas: [
-    { id: 'entrevista', dia: 1, nome: 'Entrevista de chegada', curto: 'Chegada', resumo: 'Descubra tudo o que ele traz de novo e entregue a missão.' },
-    { id: 'termo', dia: 1, nome: 'Termo de alinhamento', curto: 'Termo', resumo: 'Os 90 dias por escrito, assinados pelos dois.' },
+    { id: 'entrevista', dia: 1, nome: 'Entrevista de chegada', curto: 'Chegada', resumo: 'Descubra o que ele traz de novo e entregue a missão do dia 60.' },
+    { id: 'termo', dia: 1, nome: 'Termo de alinhamento e missão', curto: 'Termo', resumo: 'A missão por escrito, com a data: ambientação até o dia 30, apresentação no dia 60.' },
     { id: 'conversa30', dia: 30, nome: 'Conversa do dia 30', curto: 'Dia 30', resumo: 'Primeira avaliação e o que o padrinho diz.' },
-    { id: 'guia', dia: 31, nome: 'Entregar o guia da apresentação', curto: 'Guia', resumo: 'Ele recebe o roteiro da missão do dia 60.' },
+    { id: 'guia', dia: 31, nome: 'Começar a preparação', curto: 'Preparação', resumo: 'Acaba a ambientação. Ele recebe o roteiro da apresentação do dia 60.' },
     { id: 'alerta45', dia: 45, nome: 'Conferir a preparação', curto: 'Dia 45', resumo: 'Ele já falou da apresentação com alguém?' },
     { id: 'apresentacao', dia: 60, nome: 'A missão: apresentação para a equipe', curto: 'Missão', resumo: 'A equipe avalia. O que for bom, vocês adotam.' },
     { id: 'segunda', dia: 75, nome: 'Segunda apresentação', curto: '2ª chance', resumo: 'Só se a primeira ficou fraca. Uma chance só.', condicional: true },

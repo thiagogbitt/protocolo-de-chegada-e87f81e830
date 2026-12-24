@@ -258,8 +258,10 @@
         return '<fieldset class="bloco"><legend>' + esc(b.titulo) + '</legend>' +
           b.perguntas.map(function (p) { q++; return texto('entrevista.q' + q, p, n, 3); }).join('') + '</fieldset>';
       }).join('') +
-      g(n, '<fieldset class="bloco destaque"><legend>A missão</legend><p>Termine lendo o termo de alinhamento junto com ele e entregue a cópia. A frase que ele precisa ouvir:</p>') +
-      '<blockquote class="fala"><p>' + esc(PC.missao) + '</p></blockquote></fieldset>' +
+      g(n, '<fieldset class="bloco destaque"><legend>Entregue a missão hoje</legend><p>Ele sai do primeiro dia sabendo de tudo. Diga com todas as letras:</p>') +
+      '<blockquote class="fala"><p>Os primeiros 30 dias são para você se ambientar: conhecer a equipe, a rotina e tirar todas as dúvidas. No dia ' + fmt(dataDoDia(n, 60)) + ', o seu dia 60, você apresenta para a equipe tudo o que aprendeu antes de chegar aqui e o que viu aqui dentro.</p></blockquote>' +
+      '<blockquote class="fala"><p>' + esc(PC.missao) + '</p></blockquote>' +
+      g(n, '<p>Depois, leia o termo de alinhamento junto com ele: a missão fica por escrito, com a data.</p></fieldset>') +
       '<fieldset class="bloco"><legend>Suas anotações</legend>' +
       PC.entrevista.anotacoes.map(function (a) { return texto('entrevista.' + a.k, g(n, a.rotulo), n, 2); }).join('') + '</fieldset>' +
       concluir(n, e, 'Marcar a entrevista como feita');
@@ -267,9 +269,9 @@
 
   function linhasTermo(n) {
     var L = [
-      [1, 30, 'Você conhece a equipe, a rotina e os problemas. ' + (n.padrinho ? esc(n.padrinho) + ' é' : 'Seu padrinho é') + ' a pessoa a quem você pergunta tudo.'],
+      [1, 30, '<strong>Ambientação.</strong> Conheça a equipe, a rotina e os problemas, e tire todas as suas dúvidas. ' + (n.padrinho ? esc(n.padrinho) + ' é' : 'Seu padrinho é') + ' a pessoa a quem você pergunta tudo.'],
       [30, 30, 'Primeira conversa com ' + (n.gestor ? esc(n.gestor) : 'o seu gestor') + ': como está sendo.'],
-      [31, 60, 'Você prepara a sua apresentação para a equipe.'],
+      [31, 59, '<strong>Preparação.</strong> Você já conhece a missão desde o primeiro dia. Agora monta a sua apresentação e conversa com os colegas.'],
       [60, 60, '<strong>A sua missão:</strong> você apresenta para a equipe o que aprendeu antes de chegar aqui e o que já viu aqui dentro. Pode ser uma apresentação, uma reunião, uma demonstração prática ou um treino.'],
       [75, 75, 'Se for preciso, você ajusta e apresenta de novo.'],
       [85, 85, 'Conversa final sobre a sua continuidade na empresa.']
@@ -286,6 +288,7 @@
       '<div><dt>Início</dt><dd>' + fmt(lerData(n.inicio)) + '</dd></div><div><dt>Gestor direto</dt><dd>' + esc(n.gestor || '') + '</dd></div>' +
       '<div><dt>Padrinho na equipe</dt><dd>' + esc(n.padrinho || '') + '</dd></div></dl></header>' +
       g(n, '<p class="doc-abre">Seja bem-vindo. Aqui ninguém só é recebido: quem chega também contribui. Estes são os seus próximos 90 dias.</p>') +
+      '<div class="doc-caixa"><h3>Sua missão começa hoje</h3><p>No dia <strong>' + fmt(dataDoDia(n, 60)) + '</strong>, o seu dia 60, você apresenta para a equipe tudo o que aprendeu antes de chegar aqui e o que viu aqui dentro. Até lá: 30 dias para se ambientar e 30 dias para preparar.</p></div>' +
       '<table class="doc-tabela">' + linhasTermo(n) + '</table>' +
       '<p class="doc-missao">' + esc(PC.missao) + '</p>' +
       '<div class="doc-duas"><div><h3>O que esperamos de você</h3><p>Iniciativa para perguntar, cumprir o que combinou e a apresentação no prazo.</p></div>' +
@@ -294,7 +297,7 @@
       '<div class="assinaturas"><span>Colaborador</span><span>Gestor</span></div></article>';
   }
   function etTermo(n, e) {
-    return '<p class="lead">Leia junto com ' + primeiroNome(n) + ', imprima duas vias e os dois assinam. As datas já estão calculadas.</p>' +
+    return '<p class="lead">Leia junto com ' + primeiroNome(n) + ' no primeiro dia, imprima duas vias e os dois assinam. É aqui que a missão fica por escrito, com a data da apresentação.</p>' +
       docTermo(n) +
       '<div class="acoes-doc"><button class="botao claro" data-a="imprimir" data-doc="doc-termo">Imprimir o termo</button></div>' +
       concluir(n, e, 'Termo assinado pelos dois');
@@ -313,7 +316,7 @@
       '\n\nDica: ' + PC.guiaDica;
   }
   function etGuia(n, e) {
-    return g(n, '<p class="lead">Entregue no dia 31. Ele tem 30 dias para preparar a missão. A data da apresentação: <strong>') + fmt(dataDoDia(n, 60)) + '</strong>.</p>' +
+    return g(n, '<p class="lead">Ele recebeu a missão no primeiro dia. Hoje acaba a ambientação e começa a preparação: entregue o roteiro da apresentação. A data: <strong>') + fmt(dataDoDia(n, 60)) + '</strong>.</p>' +
       '<article class="doc" id="doc-guia"><header class="doc-cab"><h2>Guia da apresentação do dia 60</h2>' +
       '<p>Para ' + esc(n.nome) + '. Apresentação em ' + fmt(dataDoDia(n, 60)) + ', de 15 a 30 minutos, no formato que você escolher.</p></header>' +
       '<ol class="guia">' + PC.guia.map(function (g) { return '<li><strong>' + esc(g.t) + '</strong><span>' + esc(g.d) + '</span></li>'; }).join('') + '</ol>' +
@@ -424,6 +427,115 @@
       '<button class="botao claro" data-a="arquivar">' + (n.arquivado ? 'Voltar para o quadro' : 'Arquivar ' + primeiroNome(n)) + '</button>';
   }
 
+  /* ---------- painel: a lista de todos ---------- */
+  var painel = { filtro: 'ativos', busca: '', ordem: 'dia' };
+  function fase(n) {
+    var d = diaAtual(n), dec = pegar(n, 'decisao.resultado'), r = pegar(n, 'apresentacao.resultado');
+    if (n.arquivado || d > 90) return { t: dec === 'fica' ? 'Efetivado' : dec === 'sai' ? 'Desligado' : 'Encerrado', k: 'fim' };
+    if (d < 1) return { t: 'Começa em ' + fmtCurto(lerData(n.inicio)), k: 'antes' };
+    if (d <= 30) return { t: 'Ambientação', k: 'amb' };
+    if (d < 60) return { t: 'Preparando a missão', k: 'prep' };
+    if (d <= 75 && r === 'fraca') return { t: 'Segunda chance', k: 'missao' };
+    if (d < 85 && !dec) return { t: d === 60 || !r ? 'Missão' : 'Rumo à decisão', k: 'missao' };
+    return { t: dec === 'fica' ? 'Fica' : dec === 'sai' ? 'Sai no dia 90' : 'Decisão', k: 'decisao' };
+  }
+  function proximoPasso(n) {
+    var es = etapasDe(n);
+    for (var i = 0; i < es.length; i++) { var s = situacao(n, es[i]); if (s !== 'feito' && es[i].id !== 'fim') return es[i]; }
+    return null;
+  }
+  function atrasos(n) { return etapasDe(n).filter(function (e) { return e.id !== 'fim' && situacao(n, e) === 'atrasado'; }).length; }
+  function trilhaNotas(n) {
+    var v = [30, 60, 85].map(function (c) { return mediaCol(n, c); });
+    var feitas = v.filter(function (x) { return x != null; });
+    if (!feitas.length) return '<span class="apagado">sem notas</span>';
+    var seta = feitas.length > 1 ? (feitas[feitas.length - 1] > feitas[0] + 0.05 ? ' sobe' : feitas[feitas.length - 1] < feitas[0] - 0.05 ? ' desce' : '') : '';
+    return '<span class="evolucao' + seta + '">' + v.map(function (x, i) {
+      return '<span class="ev-col" title="Dia ' + [30, 60, 85][i] + ': ' + fmtMedia(x) + '"><i style="height:' + (x == null ? 0 : x / 5 * 100) + '%"></i></span>';
+    }).join('') + '<b>' + fmtMedia(feitas[feitas.length - 1]) + '</b></span>';
+  }
+  function linhasPainel() {
+    var b = painel.busca.toLowerCase();
+    var lista = estado.novatos.filter(function (n) {
+      if (painel.filtro === 'ativos' && n.arquivado) return false;
+      if (painel.filtro === 'atrasados' && (n.arquivado || !atrasos(n))) return false;
+      if (painel.filtro === 'arquivados' && !n.arquivado) return false;
+      if (b && ((n.nome || '') + ' ' + (n.cargo || '') + ' ' + (n.gestor || '')).toLowerCase().indexOf(b) < 0) return false;
+      return true;
+    });
+    var o = painel.ordem;
+    lista.sort(function (a, c) {
+      if (o === 'nome') return (a.nome || '').localeCompare(c.nome || '');
+      if (o === 'cargo') return (a.cargo || '').localeCompare(c.cargo || '') || (a.nome || '').localeCompare(c.nome || '');
+      if (o === 'atraso') return atrasos(c) - atrasos(a) || diaAtual(c) - diaAtual(a);
+      return diaAtual(c) - diaAtual(a);
+    });
+    return lista;
+  }
+  function telaPainel() {
+    var ativos = estado.novatos.filter(function (n) { return !n.arquivado; });
+    var comAtraso = ativos.filter(function (n) { return atrasos(n) > 0; }).length;
+    var cumpriram = estado.novatos.filter(function (n) { var r = resultadoMissao(n); return r.indexOf('cumpriu') === 0; }).length;
+    var ficaram = estado.novatos.filter(function (n) { return pegar(n, 'decisao.resultado') === 'fica'; }).length;
+    var sairam = estado.novatos.filter(function (n) { return pegar(n, 'decisao.resultado') === 'sai'; }).length;
+    var porFase = { amb: 0, prep: 0, missao: 0, decisao: 0 };
+    ativos.forEach(function (n) { var k = fase(n).k; if (porFase[k] != null) porFase[k]++; });
+    var total = ativos.length || 1;
+
+    var lista = linhasPainel();
+    var linhas = lista.map(function (n) {
+      var f = fase(n), p = proximoPasso(n), at = atrasos(n), d = diaAtual(n);
+      var prog = Math.max(0, Math.min(90, d)) / 90 * 100;
+      return '<tr class="' + (at ? 'tem-atraso' : '') + '">' +
+        '<td data-r="Contratado"><a href="#/n/' + n.id + '"><strong>' + esc(n.nome) + '</strong></a><span class="sub-cel">' + esc(n.cargo || 'sem função') + '</span></td>' +
+        '<td data-r="Gestor">' + esc(n.gestor || '') + '</td>' +
+        '<td data-r="Fase"><span class="fase ' + f.k + '">' + esc(f.t) + '</span></td>' +
+        '<td data-r="Andamento"><span class="prog"><i style="width:' + prog.toFixed(1) + '%"></i></span><span class="sub-cel">' + (d < 1 ? 'não começou' : d > 90 ? 'concluído' : 'dia ' + d + ' de 90') + '</span></td>' +
+        '<td data-r="Próximo passo">' + (p && !n.arquivado ? '<a href="#/n/' + n.id + '/' + p.id + '">' + esc(p.nome) + '</a><span class="sub-cel">' + (situacao(n, p) === 'atrasado' ? '<em class="atraso">atrasado, ' + fmtCurto(dataDoDia(n, p.dia)) + '</em>' : fmtCurto(dataDoDia(n, p.dia))) + '</span>' : '<span class="apagado">nada pendente</span>') + '</td>' +
+        '<td data-r="Notas 30, 60, 85">' + trilhaNotas(n) + '</td>' +
+        '<td data-r="Equipe">' + fmtMedia(fichasMedia(n)).replace('sem nota', '<span class="apagado">sem fichas</span>') + '</td>' +
+        '<td data-r="Missão">' + esc(resultadoMissao(n)) + '</td></tr>';
+    }).join('');
+
+    var filtros = [['ativos', 'Em experiência', ativos.length], ['atrasados', 'Com atraso', comAtraso], ['arquivados', 'Arquivados', estado.novatos.length - ativos.length], ['todos', 'Todos', estado.novatos.length]];
+    var ordens = [['dia', 'Mais adiantados'], ['nome', 'Nome'], ['cargo', 'Função'], ['atraso', 'Mais atrasos']];
+
+    return '<section class="painel">' +
+      '<div class="pa-cab"><h1 class="titulo">Painel</h1><button class="botao claro" data-a="csv">Baixar planilha</button></div>' +
+      '<div class="pa-numeros">' +
+      '<div><b>' + ativos.length + '</b><span>em experiência</span></div>' +
+      '<div class="' + (comAtraso ? 'alerta' : '') + '"><b>' + comAtraso + '</b><span>com passo atrasado</span></div>' +
+      '<div><b>' + cumpriram + '</b><span>cumpriram a missão</span></div>' +
+      '<div><b>' + ficaram + '<small> / ' + sairam + '</small></b><span>ficaram / saíram</span></div></div>' +
+      '<div class="pa-fases" aria-label="Pessoas por fase">' +
+      [['amb', 'Ambientação', 'dias 1 a 30'], ['prep', 'Preparando a missão', 'dias 31 a 59'], ['missao', 'Missão', 'dias 60 a 84'], ['decisao', 'Decisão', 'dias 85 a 90']].map(function (x) {
+        return '<div class="pf ' + x[0] + '" style="flex-grow:' + Math.max(porFase[x[0]], 0.0001) + '"><b>' + porFase[x[0]] + '</b><span>' + x[1] + '<small>' + x[2] + '</small></span></div>';
+      }).join('') + '</div>' +
+      (ativos.length ? '' : '<p class="nota">Ninguém em experiência agora.</p>') +
+      '<div class="pa-ferramentas">' +
+      '<div class="filtros" role="group" aria-label="Mostrar">' + filtros.map(function (f) { return '<button data-a="filtro" data-v="' + f[0] + '" class="' + (painel.filtro === f[0] ? 'on' : '') + '">' + f[1] + ' <span>' + f[2] + '</span></button>'; }).join('') + '</div>' +
+      '<label class="busca"><span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar por nome, função ou gestor" value="' + esc(painel.busca) + '"></label>' +
+      '<label class="ordem">Ordenar <select id="ordem">' + ordens.map(function (o) { return '<option value="' + o[0] + '"' + (painel.ordem === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+      (lista.length ? '<div class="tabela-rolagem"><table class="pa-tabela"><thead><tr><th>Contratado</th><th>Gestor</th><th>Fase</th><th>Andamento</th><th>Próximo passo</th><th>Notas 30, 60, 85</th><th>Equipe</th><th>Missão</th></tr></thead><tbody>' + linhas + '</tbody></table></div>'
+        : '<p class="nota">Ninguém nesta lista.' + (estado.novatos.length ? '' : ' <a href="#/novo">Cadastre o primeiro contratado.</a>') + '</p>') +
+      '</section>';
+  }
+  function baixarCsv() {
+    var cab = ['Nome', 'Função', 'Gestor', 'Padrinho', 'Início', 'Dia', 'Fase', 'Próximo passo', 'Passos atrasados', 'Nota dia 30', 'Nota dia 60', 'Nota dia 85', 'Nota da equipe', 'Missão', 'Decisão'];
+    var num = function (x) { return x == null ? '' : x.toFixed(1).replace('.', ','); };
+    var linhas = estado.novatos.map(function (n) {
+      var p = proximoPasso(n);
+      return [n.nome, n.cargo, n.gestor, n.padrinho, fmt(lerData(n.inicio)), diaAtual(n), fase(n).t, p ? p.nome : '', atrasos(n),
+        num(mediaCol(n, 30)), num(mediaCol(n, 60)), num(mediaCol(n, 85)), num(fichasMedia(n)), resultadoMissao(n), pegar(n, 'decisao.resultado') || ''];
+    });
+    var csv = [cab].concat(linhas).map(function (l) { return l.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'protocolo-de-chegada-painel.csv'; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    avisar('Planilha baixada.');
+  }
+
   function telaComo() {
     var marcos = PC.etapas.filter(function (e) { return !e.condicional || true; }).map(function (e) {
       return '<li><b>Dia ' + e.dia + '</b><span><strong>' + esc(e.nome) + '.</strong> ' + esc(e.resumo) + '</span></li>';
@@ -462,6 +574,7 @@
     var html, nomeRota = 'quadro';
     if (h[0] === 'novo') { html = telaNovo(); nomeRota = 'novo'; }
     else if (h[0] === 'como') { html = telaComo(); nomeRota = 'como'; }
+    else if (h[0] === 'painel') { html = telaPainel(); nomeRota = 'painel'; }
     else if (h[0] === 'n') {
       var n = acharNovato(h[1]);
       if (!n) html = '<section class="folha estreita"><h1 class="titulo">Contratado não encontrado</h1><p>Ele pode ter sido excluído ou estar salvo em outro aparelho.</p><a class="botao" href="#/">Ir para o quadro</a></section>';
@@ -507,11 +620,13 @@
     return true;
   }
   app.addEventListener('input', function (ev) {
+    if (ev.target.id === 'busca') { painel.busca = ev.target.value; var pos = ev.target.selectionStart; rota(); var i = document.getElementById('busca'); i.focus(); i.setSelectionRange(pos, pos); return; }
     if (ev.target.tagName === 'TEXTAREA') guardarCampo(ev.target);
   });
   app.addEventListener('change', function (ev) {
     var el = ev.target;
     if (el.getAttribute('data-a') === 'importar') return importar(el);
+    if (el.id === 'ordem') { painel.ordem = el.value; rota(); return; }
     if (el.type === 'radio' && guardarCampo(el)) {
       var k = el.getAttribute('data-k');
       if (['alerta45.falou', 'apresentacao.resultado', 'decisao.resultado'].indexOf(k) > -1) {
@@ -548,6 +663,8 @@
     }
     if (a === 'whats-guia' && n) window.open('https://wa.me/?text=' + encodeURIComponent(textoGuia(n)), '_blank', 'noopener');
     if (a === 'exportar') exportar();
+    if (a === 'csv') baixarCsv();
+    if (a === 'filtro') { painel.filtro = b.getAttribute('data-v'); rota(); }
   });
 
   function exportar() {

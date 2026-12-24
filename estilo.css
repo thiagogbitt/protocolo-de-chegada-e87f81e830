@@ -219,6 +219,9 @@ input:focus, textarea:focus { border-color: var(--tinta); outline: 2px solid var
 .doc-cab dt { font-size: .78rem; color: var(--tinta-2); }
 .doc-cab dd { margin: 0; font-weight: 600; border-bottom: 1px solid var(--linha); min-height: 1.6em; }
 .doc-abre { font-size: 1.05rem; }
+.doc-caixa { border: 2px solid var(--tinta); background: var(--ambar-claro); padding: 1rem 1.2rem; margin: 1.2rem 0; }
+.doc-caixa h3 { font: 800 1.5rem/1 var(--titulo); margin: 0 0 .4rem; }
+.doc-caixa p { margin: 0; font-size: 1.05rem; }
 .doc-tabela { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; }
 .doc-tabela th, .doc-tabela td { text-align: left; vertical-align: top; padding: .65rem .6rem; border-bottom: 1px solid var(--linha); }
 .doc-tabela th { width: 9.5rem; font: 600 1.1rem/1.1 var(--titulo); }
@@ -276,4 +279,68 @@ input:focus, textarea:focus { border-color: var(--tinta); outline: 2px solid var
   .doc { box-shadow: none; border: 0; padding: 0; max-width: none; }
   .ficha-branca { page-break-after: always; }
   .topo, .menu, #aviso { display: none; }
+}
+
+/* ---------- painel ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.pa-cab { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.pa-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); margin: 1rem 0 1.4rem; }
+.pa-numeros div { padding: 1rem 1rem 1rem 0; }
+.pa-numeros div + div { padding-left: 1rem; border-left: 1px solid var(--linha); }
+.pa-numeros b { display: block; font: 800 3.2rem/.9 var(--titulo); }
+.pa-numeros b small { font-size: 1.6rem; color: var(--tinta-2); }
+.pa-numeros span { font-size: .9rem; color: var(--tinta-2); }
+.pa-numeros .alerta b { color: var(--alerta); }
+.pa-fases { display: flex; gap: 3px; margin: 0 0 2rem; min-height: 64px; }
+.pf { flex: 1 1 0; min-width: 7.5rem; padding: .6rem .75rem; display: flex; gap: .6rem; align-items: center; border-top: 6px solid; background: var(--folha); }
+.pf b { font: 800 2rem/1 var(--titulo); }
+.pf span { font-size: .85rem; font-weight: 600; line-height: 1.2; }
+.pf small { display: block; font-weight: 400; color: var(--tinta-2); }
+.pf.amb { border-color: #8FA79A; } .pf.prep { border-color: var(--ambar); } .pf.missao { border-color: var(--tinta); } .pf.decisao { border-color: #6B4E8A; }
+.pa-ferramentas { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-bottom: 1rem; }
+.filtros { display: flex; flex-wrap: wrap; border: 1px solid var(--linha); border-radius: 4px; overflow: hidden; }
+.filtros button { border: 0; background: var(--folha); padding: .5rem .85rem; cursor: pointer; font-weight: 500; border-right: 1px solid var(--linha); }
+.filtros button:last-child { border-right: 0; }
+.filtros button span { color: var(--tinta-2); font-size: .85rem; }
+.filtros button.on { background: var(--tinta); color: var(--folha); }
+.filtros button.on span { color: #B9C4BC; }
+.busca { flex: 1 1 240px; }
+.busca input { width: 100%; border: 1px solid var(--linha); background: var(--folha); padding: .55rem .75rem; border-radius: 4px; }
+.ordem { font-size: .9rem; color: var(--tinta-2); display: flex; gap: .5rem; align-items: center; }
+.ordem select { font: inherit; color: var(--tinta); border: 1px solid var(--linha); background: var(--folha); padding: .45rem .5rem; border-radius: 4px; }
+.tabela-rolagem { overflow-x: auto; }
+.pa-tabela { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 860px; }
+.pa-tabela td:last-child { max-width: 11rem; }
+.pa-tabela th { text-align: left; font-weight: 600; font-size: .82rem; color: var(--tinta-2); padding: .5rem .6rem; border-bottom: 2px solid var(--tinta); white-space: nowrap; }
+.pa-tabela td { padding: .75rem .6rem; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.pa-tabela tr:hover td { background: var(--folha); }
+.pa-tabela tr.tem-atraso td:first-child { box-shadow: inset 3px 0 0 var(--alerta); }
+.pa-tabela a { text-decoration: none; }
+.pa-tabela a:hover { text-decoration: underline; }
+.sub-cel { display: block; color: var(--tinta-2); font-size: .82rem; margin-top: .15rem; }
+.atraso { font-style: normal; color: var(--alerta); font-weight: 600; }
+.apagado { color: #8E968C; }
+.fase { display: inline-block; padding: .15rem .5rem; border-radius: 3px; font-weight: 600; font-size: .82rem; white-space: nowrap; background: var(--folha); border-left: 4px solid var(--linha); }
+.fase.amb { border-color: #8FA79A; } .fase.prep { border-color: var(--ambar); } .fase.missao { border-color: var(--tinta); } .fase.decisao { border-color: #6B4E8A; } .fase.fim { color: var(--tinta-2); }
+.prog { display: block; width: 110px; height: 6px; background: var(--folha); border: 1px solid var(--linha); }
+.prog i { display: block; height: 100%; background: var(--tinta); }
+.evolucao { display: inline-flex; align-items: flex-end; gap: 3px; height: 26px; }
+.ev-col { width: 9px; height: 100%; background: var(--folha); border: 1px solid var(--linha); display: flex; align-items: flex-end; }
+.ev-col i { display: block; width: 100%; background: var(--tinta-2); }
+.evolucao b { font: 600 1.15rem/1 var(--titulo); margin-left: .35rem; }
+.evolucao.sobe b { color: var(--ok); } .evolucao.sobe b::after { content: ' ▲'; font-size: .7rem; }
+.evolucao.desce b { color: var(--alerta); } .evolucao.desce b::after { content: ' ▼'; font-size: .7rem; }
+@media (max-width: 860px) {
+  .pa-numeros { grid-template-columns: 1fr 1fr; }
+  .pa-numeros div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .pa-fases { flex-wrap: wrap; }
+  .pf { flex-basis: 45%; }
+  .pa-tabela { min-width: 0; }
+  .pa-tabela thead { display: none; }
+  .pa-tabela tr { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; padding: .9rem 0; border-bottom: 1px solid var(--linha); }
+  .pa-tabela td { border: 0; padding: .25rem 0; }
+  .pa-tabela td:first-child { grid-column: 1 / -1; font-size: 1.05rem; }
+  .pa-tabela td:not(:first-child)::before { content: attr(data-r); display: block; font-size: .75rem; color: var(--tinta-2); }
+  .pa-tabela tr.tem-atraso td:first-child { box-shadow: none; }
+  .pa-tabela tr.tem-atraso { box-shadow: inset 3px 0 0 var(--alerta); padding-left: .7rem; }
 }
